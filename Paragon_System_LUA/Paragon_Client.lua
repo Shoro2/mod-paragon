@@ -328,47 +328,9 @@ function Client.PlaySound(player, soundId)
 end
 
 ---------------------------------------------------------------------------
--- Game Menu Integration
----------------------------------------------------------------------------
-local gameMenuModified = false
-local function AddParagonToGameMenu()
-	if gameMenuModified then return end
-	local frame = GameMenuFrame
-	if not frame then return end
-
-	gameMenuModified = true
-
-	-- Resize frame and reposition options button to make room
-	local optionsBtn = GameMenuButtonOptions
-	if optionsBtn then
-		frame:SetSize(195, 270)
-		optionsBtn:SetPoint("CENTER", frame, "TOP", 0, -70)
-	end
-
-	local paragonButton = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
-	-- Anchored to the menu's TOP like the Options button: another addon that
-	-- grows the menu (the command hub) must not move it over Options.
-	paragonButton:SetPoint("CENTER", frame, "TOP", 0, -40)
-	paragonButton:SetSize(144, 21)
-
-	paragonButton.Text = paragonButton:CreateFontString()
-	paragonButton.Text:SetFont("Fonts\\FRIZQT__.TTF", 13, "OUTLINE")
-	paragonButton.Text:SetShadowOffset(1, -1)
-	paragonButton.Text:SetPoint("CENTER", paragonButton, "CENTER", 0, 1)
-	paragonButton.Text:SetText("|cffdbe005Paragon")
-
-	paragonButton:SetScript("OnClick", function()
-		HideUIPanel(frame)
-		AIO.Handle("PARAGON_SERVER", "RequestData")
-	end)
-end
-
--- AIO addon code executes after PLAYER_LOGIN has already fired,
--- so call directly instead of waiting for an event.
-AddParagonToGameMenu()
-
----------------------------------------------------------------------------
 -- Slash command
+-- No ESC menu button of its own since 2026-10-31: the ESC menu's top slot
+-- opens the Forgotten Land hub (/fl), whose Paragon entry leads here.
 ---------------------------------------------------------------------------
 SLASH_PARAGON1 = "/paragon"
 SlashCmdList["PARAGON"] = function()

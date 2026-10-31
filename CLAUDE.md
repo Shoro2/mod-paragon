@@ -43,7 +43,7 @@ mod-paragon is the **foundation** for mod-paragon-itemgen. Without mod-paragon a
 | | 100001-100027 (legacy) | no longer applied; small spells live in binary `Spell.dbc`, kept reserved |
 | **Custom NPC** | `npc_paragon` (entry **900100**) | Gossip menu for info / reset |
 | **AIO handler names** | `PARAGON_SERVER` / `PARAGON_CLIENT` (stat window); `PARAGON_NAMES` (both sides: the level behind player names, `Paragon_Names_*.lua`) | Details: [`functions.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/module-repos/mod-paragon/functions.md#aio-handler) |
-| **Slash commands** | `/paragon` (client, AIO) | opens the window; so do NPC 900100, the ESC-menu button and the FL command hub (`/fl`) |
+| **Slash commands** | `/paragon` (client, AIO) | opens the window; so do NPC 900100 and the FL command hub (`/fl`, whose button holds the ESC menu's top slot since 2026-10-31) |
 | **Custom items** | none — Paragon points are a **DB value** (`unspent_points`), not an item |
 
 ## XP sources (top level)

@@ -17,7 +17,7 @@ Paragon level and XP are **account-wide**; the stat allocation is **per characte
 - Post-80 XP from creature kills, quests and bosses, with a configurable reward per encounter type (elite, dungeon elite/boss, heroic dungeon elite/boss, raid boss, world boss, daily quest).
 - Group-aware XP: kills on the same map credit all group members; optional XP reduction by party size.
 - Per-stat point caps (configurable, 0 = unlimited). Stats are applied once with their full value through the core stat APIs, so there is no 255 stack ceiling.
-- In-game UI built on [AIO](https://github.com/Rochet2/AIO): the `/paragon` command, an ESC-menu button, and an optional gossip NPC (script `npc_paragon`) that offers info and a point reset.
+- In-game UI built on [AIO](https://github.com/Rochet2/AIO): the `/paragon` command and an optional gossip NPC (script `npc_paragon`) that offers info and a point reset.
 - State in `acore_characters`: `character_paragon` (account level and XP) and `character_paragon_points` (per-character allocation).
 - Other modules can read the true Paragon level through `GetParagonLevel(Player*)` (the level marker aura 100000 caps at a 255 stack and must not be used for this).
 - The Paragon level behind player names, for example `Retadin (666)`: in chat, on the player, target, focus, target-of-target and party frames, in the unit tooltip, on nameplates and in the friends, who and guild lists. Only the displayed text changes; the character names stay as they are. Every character of an account shows the account's level.
@@ -48,7 +48,7 @@ Paragon level and XP are **account-wide**; the stat allocation is **per characte
 3. SQL: the files under `data/sql/db-characters/` and `data/sql/db-world/` (`base/` and `updates/`) are applied by the AzerothCore DB updater on the next server start.
 4. Copy `conf/mod_paragon.conf.dist` to your server's module config folder as `mod_paragon.conf` and adjust it.
 5. Copy the Lua files from `Paragon_System_LUA/` (`Paragon_Server.lua`, `Paragon_Client.lua`, `Paragon_Data.lua`, `Paragon_Names_Server.lua`, `Paragon_Names_Client.lua`) into the server's `lua_scripts/` folder (for example `lua_scripts/Paragon_System/`). The client UI is delivered to players by AIO; players need the AIO client addon.
-6. Restart the world server. Check with the Paragon NPC, `/paragon`, or the ESC-menu "Paragon" button.
+6. Restart the world server. Check with the Paragon NPC or `/paragon`.
 
 ## Configuration
 
@@ -64,7 +64,7 @@ Paragon level and XP are **account-wide**; the stat allocation is **per characte
 
 ## Usage
 
-- `/paragon` (client) or the ESC-menu "Paragon" button opens the window, where unspent points are allocated to stats.
+- `/paragon` (client) opens the window, where unspent points are allocated to stats.
 - Optional gossip NPC: the module registers the creature script `npc_paragon` (info / reset all points to unspent) but does not ship a `creature_template` row. To use it, set `ScriptName = 'npc_paragon'` on a creature template of your choice (gossip greeting text id `197760`).
 
 ## License
