@@ -1,0 +1,25 @@
+# mod-paragon: the Paragon level behind player names (Paragon_Names_*.lua). Two bots stand next to the client
+# probe's character (CRTEST2 Chronolock, Northshire Abbey): a level 80 warrior on a Paragon 666 account (shows
+# "(666)") and a level 20 mage on a Paragon 30 account (shows "(30)": every character of the account shows the
+# account's level, the operator 2026-10-31). Both say a line, then the run holds so the probe can read chat, unit
+# frame, tooltip, nameplate and who list. Slots 7 and 8 carry the same Paragon levels as chronicle_s10_failure.tbs,
+# so neither scenario changes the other's accounts.
+name    Paragon names - level suffix shown to a client
+timeout 300s
+
+bot hi warrior slot=8 paragon=666:stamina
+bot lo mage slot=7 level=20 paragon=30:stamina
+
+place 0 -8945.0 -128.0 83.6 3.6
+require hi alive
+require lo alive
+
+# the server half reads the levels every 10 s
+wait 12s
+do hi say Paragon names check hi
+do lo say Paragon names check lo
+log probe: bots in place, lines said - checking the client now
+wait 180s
+
+cleanup
+log probe: hold over

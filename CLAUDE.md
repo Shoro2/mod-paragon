@@ -42,7 +42,7 @@ mod-paragon is the **foundation** for mod-paragon-itemgen. Without mod-paragon a
 | | 100028 (reapply trigger), 100029 (mount-speed aura) | server-side; stats are applied via direct core APIs, not auras |
 | | 100001-100027 (legacy) | no longer applied; small spells live in binary `Spell.dbc`, kept reserved |
 | **Custom NPC** | `npc_paragon` (entry **900100**) | Gossip menu for info / reset |
-| **AIO handler names** | `Paragon` (server) / `Paragon_Client` (client) | Details: [`functions.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/module-repos/mod-paragon/functions.md#aio-handler) |
+| **AIO handler names** | `PARAGON_SERVER` / `PARAGON_CLIENT` (stat window); `PARAGON_NAMES` (both sides: the level behind player names, `Paragon_Names_*.lua`) | Details: [`functions.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/module-repos/mod-paragon/functions.md#aio-handler) |
 | **Slash commands** | `/paragon` (client, AIO) | opens the window; so do NPC 900100, the ESC-menu button and the FL command hub (`/fl`) |
 | **Custom items** | none — Paragon points are a **DB value** (`unspent_points`), not an item |
 
