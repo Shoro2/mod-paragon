@@ -1,0 +1,18 @@
+# mod-paragon: the Paragon level behind names in the guild roster (Paragon_Names_*.lua, the server's Guild
+# answer). The director founds a guild led by the client probe's character (CRTEST2 Chronolock, online in
+# Northshire Abbey) with the Paragon 666 warrior as a member. When the run ends the bot logs out, so the probe
+# reads an OFFLINE member's suffix from the roster; then the probe disbands the guild itself (GuildDisband()).
+name    Paragon names - guild roster
+timeout 120s
+
+bot hi warrior slot=8 paragon=666:stamina
+
+place 0 -8945.0 -128.0 83.6 3.6
+require hi alive
+as gm .guild create Chronolock "FL Names Test"
+as gm .guild invite Tbwarh "FL Names Test"
+wait 15s
+log probe: the guild stands; the bot logs out at the end of the run
+
+cleanup
+log probe: read the roster, then GuildDisband() from the probe
