@@ -56,6 +56,14 @@ Paragon.XPHCDungeonBoss     = 5
 Paragon.XPRaidBoss          = 10
 Paragon.XPQuest             = 3
 
+# The heroic copy of the open world: XP for one kill (ordinary creature, elite,
+# rare, world boss) and for a finished quest of a raised zone.
+Paragon.XPWorldTierNormal   = 10
+Paragon.XPWorldTierElite    = 40
+Paragon.XPWorldTierRare     = 150
+Paragon.XPWorldTierBoss     = 500
+Paragon.XPWorldTierQuest    = 500
+
 # Reduces XP in party/raid. XP = XP/PlayerCount
 Paragon.XPPartyReduce = 0
 

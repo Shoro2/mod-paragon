@@ -12,6 +12,7 @@
 #include "SpellDefines.h"
 #include "SpellMgr.h"
 #include "SpellInfo.h"
+#include "WorldTierMgr.h"
 #include <array>
 #include <mutex>
 #include <unordered_map>
@@ -77,6 +78,12 @@ static uint32   conf_XPHCDungeonElite = 2;
 static uint32   conf_XPHCDungeonBoss  = 5;
 static uint32   conf_XPRaidBoss       = 10;
 static uint32   conf_XPQuest          = 3;
+// The heroic copy of the open world (the core's world tier)
+static uint32   conf_XPTierNormal     = 10;
+static uint32   conf_XPTierElite      = 40;
+static uint32   conf_XPTierRare       = 150;
+static uint32   conf_XPTierBoss       = 500;
+static uint32   conf_XPTierQuest      = 500;
 static bool     conf_XPPartyReduce    = false;
 static float    conf_LifeLeechPct     = 0.1f; // % heal per point
 
@@ -580,6 +587,9 @@ public:
 
         if (quest->IsDailyOrWeekly() && quest->GetQuestLevel() == 80)
             IncreaseParagonXP(player, conf_XPQuest);
+        else if (player->GetWorldTier()
+            && sWorldTierMgr->IsTierQuest(quest->GetQuestId()))
+            IncreaseParagonXP(player, conf_XPTierQuest);
     }
 
     void OnPlayerCreatureKill(Player* killer,
@@ -612,7 +622,17 @@ public:
         bool isHeroic = killed->GetMap()->IsHeroic();
         bool isDungeonBoss = killed->IsDungeonBoss();
 
-        if (isElite && isRaid && isWorldBoss)
+        if (WorldTierMgr::GetCreatureData(killed) && !isDungeon && !isRaid)
+        {
+            uint32 const rank = killed->GetCreatureTemplate()->rank;
+            if (isWorldBoss)
+                xpAmount = conf_XPTierBoss;
+            else if (rank == CREATURE_ELITE_RARE || rank == CREATURE_ELITE_RAREELITE)
+                xpAmount = conf_XPTierRare;
+            else
+                xpAmount = isElite ? conf_XPTierElite : conf_XPTierNormal;
+        }
+        else if (isElite && isRaid && isWorldBoss)
             xpAmount = conf_XPRaidBoss;
         else if (isElite && !isDungeon && !isRaid && isWorldBoss)
             xpAmount = conf_XPWorldBoss;
@@ -778,6 +798,16 @@ public:
             "Paragon.XPRaidBoss", 10);
         conf_XPQuest = sConfigMgr->GetOption<uint32>(
             "Paragon.XPQuest", 3);
+        conf_XPTierNormal = sConfigMgr->GetOption<uint32>(
+            "Paragon.XPWorldTierNormal", 10);
+        conf_XPTierElite = sConfigMgr->GetOption<uint32>(
+            "Paragon.XPWorldTierElite", 40);
+        conf_XPTierRare = sConfigMgr->GetOption<uint32>(
+            "Paragon.XPWorldTierRare", 150);
+        conf_XPTierBoss = sConfigMgr->GetOption<uint32>(
+            "Paragon.XPWorldTierBoss", 500);
+        conf_XPTierQuest = sConfigMgr->GetOption<uint32>(
+            "Paragon.XPWorldTierQuest", 500);
         conf_XPPartyReduce = sConfigMgr->GetOption<bool>(
             "Paragon.XPPartyReduce", false);
         conf_LifeLeechPct = sConfigMgr->GetOption<float>(
