@@ -38,7 +38,7 @@ mod-paragon is the **foundation** for mod-paragon-itemgen. Without mod-paragon a
 |-----|--------|-----------|
 | **DB table (acore_characters)** | `character_paragon` | Account level/XP (PK `accountID`, `level`, `xp` counts **down** to 0) |
 | | `character_paragon_points` | Per-character stat allocation (`unspent_points` + 17 stat columns) |
-| **Custom spells** | 100000 (level marker / "has paragon" flag) | see [`share-public/docs/06-custom-ids.md`](https://github.com/Shoro2/share-public/blob/main/docs/06-custom-ids.md) |
+| **Custom spells** | 100000 (level marker / "has paragon" flag) | see [`share-public/docs/World of Warcraft/06-custom-ids.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/06-custom-ids.md) |
 | | 100028 (reapply trigger), 100029 (mount-speed aura) | server-side; stats are applied via direct core APIs, not auras |
 | | 100001-100027 (legacy) | no longer applied; small spells live in binary `Spell.dbc`, kept reserved |
 | **Custom NPC** | `npc_paragon` (entry **900100**) | Gossip menu for info / reset |
@@ -57,6 +57,7 @@ mod-paragon is the **foundation** for mod-paragon-itemgen. Without mod-paragon a
 | Raid boss | 10 |
 | World boss | 20 |
 | Daily/weekly quest | 3 |
+| Heroic world: creature / elite / rare / world boss / quest | 10 / 40 / 150 / 500 / 500 |
 
 Group kills give XP to all group members on the same map. Level formula: `100 × 1.1^(level-1)` XP, counts **down** to 0.
 

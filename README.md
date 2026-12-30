@@ -58,6 +58,7 @@ Paragon level and XP are **account-wide**; the stat allocation is **per characte
 - `Paragon.MaxLevel` - level cap (0 = unlimited).
 - `Paragon.PPL` - points per level (default 5).
 - XP rewards: `Paragon.XPElite`, `XPWorldBoss`, `XPDungeonElite`, `XPDungeonBoss`, `XPHCDungeonElite`, `XPHCDungeonBoss`, `XPRaidBoss`, `XPQuest`; `Paragon.XPPartyReduce` divides XP by the party size.
+- XP in the heroic world (the core fork's `WorldTier.*`): `Paragon.XPWorldTierNormal`, `XPWorldTierElite`, `XPWorldTierRare`, `XPWorldTierBoss`, `XPWorldTierQuest`.
 - Per-stat caps: `Paragon.MaxStr`, `Paragon.MaxInt`, `Paragon.MaxAgi`, ... (0 = unlimited).
 - `Paragon.LifeLeechPct` - percentage of damage healed per Life Leech point.
 - `Paragon.IdLevel`, `Paragon.MountSpeedSpellId` - spell IDs of the level marker and the mount-speed aura.
