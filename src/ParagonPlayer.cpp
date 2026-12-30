@@ -846,7 +846,7 @@ public:
         conf_MaxStats[PARAGON_DODGE] = sConfigMgr->GetOption<uint32>(
             "Paragon.MaxDodge", 666);
         conf_MaxStats[PARAGON_LIFELEECH] = sConfigMgr->GetOption<uint32>(
-            "Paragon.MaxLifeLeech", 666);
+            "Paragon.MaxLifeLeech", 100);
     }
 };
 

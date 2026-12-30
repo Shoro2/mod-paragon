@@ -91,7 +91,9 @@ Paragon.MaxParry      = 666
 Paragon.MaxDodge      = 666
 Paragon.MaxMountSpeed = 666
 Paragon.MaxManaRegen  = 666
-Paragon.MaxLifeLeech  = 666
+# 100 points at 0.1 % each = 10 % life leech at most (666 until 2026-12-30).
+# Must match Paragon.MAX_POINTS.LifeLeech in Paragon_Data.lua.
+Paragon.MaxLifeLeech  = 100
 
 ########################################
 # Life Leech

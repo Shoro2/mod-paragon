@@ -67,7 +67,7 @@ Group kills give XP to all group members on the same map. Level formula: `100 ×
 - Master toggle: `Paragon.Enable`
 - Level cap: `Paragon.MaxLevel` (default **666**, 0 = unlimited)
 - Spell IDs: `Paragon.IdLevel` (level marker), `Paragon.MountSpeedSpellId`
-- Max points per stat: `Paragon.MaxStr`, `Paragon.MaxInt`, … (default **666** each, 0 = unlimited)
+- Max points per stat: `Paragon.MaxStr`, `Paragon.MaxInt`, … (default **666** each, Life Leech **100** = 10 %, 0 = unlimited)
 - XP rewards: `Paragon.XPElite`, `Paragon.XPRaidBoss`, …
 - LifeLeech %: `Paragon.LifeLeechPct = 0.1` (% healed per point)
 

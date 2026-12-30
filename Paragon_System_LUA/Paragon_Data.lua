@@ -35,7 +35,7 @@ Paragon.MAX_POINTS = {
 	Dodge          = 666,
 	MountSpeed     = 666,
 	ManaRegen      = 666,
-	LifeLeech      = 666,
+	LifeLeech      = 100,
 }
 
 -- Categories
@@ -222,7 +222,7 @@ Paragon.STATS = {
 	{
 		id = 17,
 		name = "Life Leech",
-		tooltip = "Heals you for 0.1% of damage dealt per point.",
+		tooltip = "Heals you for 0.1% of damage dealt per point, 10% at most.",
 		icon = "Interface/Icons/Spell_Shadow_LifeDrain02",
 		dbColumn = "plifeleech",
 		maxPoints = Paragon.MAX_POINTS.LifeLeech,
