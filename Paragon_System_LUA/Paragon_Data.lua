@@ -222,7 +222,7 @@ Paragon.STATS = {
 	{
 		id = 17,
 		name = "Life Leech",
-		tooltip = "Heals you for 0.1% of damage dealt per point, 10% at most.",
+		tooltip = "Heals for 0.1% of damage per point, 10% at most.",
 		icon = "Interface/Icons/Spell_Shadow_LifeDrain02",
 		dbColumn = "plifeleech",
 		maxPoints = Paragon.MAX_POINTS.LifeLeech,
